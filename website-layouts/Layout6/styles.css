@@ -1,0 +1,516 @@
+/* =========================================
+   01. GLOBAL STYLES
+========================================= */
+
+:root {
+  --color-primary: #263d35;
+  --color-accent: #b58b60;
+  --color-text: #343b37;
+  --color-muted: #777e78;
+  --color-background: #ffffff;
+  --color-surface: #f6f5f1;
+  --color-border: #e6e5df;
+
+  --container-width: 1200px;
+  --article-width: 760px;
+  --reading-width: 680px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--color-accent);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   02. HEADER
+========================================= */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.logo {
+  color: var(--color-primary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-navigation a {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.main-navigation a:hover {
+  color: var(--color-accent);
+}
+
+.header-cta {
+  display: inline-flex;
+  padding: 10px 20px;
+  color: #ffffff;
+  background: var(--color-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.header-cta:hover {
+  background: #405c4e;
+}
+
+/* =========================================
+   03. ARTICLE CONTAINER
+========================================= */
+
+.article {
+  width: min(100% - 48px, var(--article-width));
+  margin-inline: auto;
+  padding-block: clamp(60px, 9vw, 110px) 80px;
+}
+
+/* =========================================
+   04. ARTICLE HEADER
+========================================= */
+
+.article-header {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.article-header h1 {
+  margin: 22px 0 24px;
+  color: var(--color-primary);
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.article-intro {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  color: var(--color-muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* Article metadata */
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--color-muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   05. FEATURE IMAGE
+========================================= */
+
+.article-feature {
+  margin: 0 0 55px;
+}
+
+.article-feature img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.article-feature figcaption,
+.inline-image figcaption {
+  padding-top: 12px;
+  color: var(--color-muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* =========================================
+   06. ARTICLE BODY
+========================================= */
+
+.article-content {
+  width: min(100%, var(--reading-width));
+  margin-inline: auto;
+}
+
+/* Paragraphs */
+
+.article-content p {
+  margin: 0 0 26px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+/* Lead paragraph */
+
+.article-content p.lead {
+  margin-bottom: 40px;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+/* Headings */
+
+.article-content h2 {
+  margin: 55px 0 20px;
+  color: var(--color-primary);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Blockquote */
+
+.article-content blockquote {
+  position: relative;
+  margin: 45px 0;
+  padding: 25px 30px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.article-content blockquote p {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Inline image */
+
+.inline-image {
+  margin: 45px 0;
+}
+
+.inline-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* =========================================
+   07. ARTICLE FOOTER
+========================================= */
+
+.article-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid var(--color-border);
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.article-tags a {
+  padding: 6px 12px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.article-tags a:hover {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   08. RELATED ARTICLES
+========================================= */
+
+.related-section {
+  padding-block: 55px;
+  background: var(--color-surface);
+}
+
+.related-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.related-inner h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.related-link {
+  color: var(--color-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   09. FOOTER
+========================================= */
+
+.site-footer {
+  padding-block: 30px;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+}
+
+.footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-inner nav a {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+}
+
+.footer-inner nav a:hover,
+.related-link:hover,
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+/* =========================================
+   10. TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .main-navigation {
+    gap: 18px;
+  }
+
+  .article {
+    padding-block: 75px 65px;
+  }
+
+  .article-header h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+}
+
+/* =========================================
+   11. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, var(--container-width));
+  }
+
+  /* Header */
+
+  .header-inner {
+    min-height: auto;
+    padding-block: 18px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .main-navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .main-navigation a {
+    font-size: 0.78rem;
+  }
+
+  .header-cta {
+    padding: 9px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Article */
+
+  .article {
+    width: min(100% - 36px, var(--article-width));
+    padding-block: 60px 55px;
+  }
+
+  .article-header {
+    margin-bottom: 32px;
+  }
+
+  .article-header h1 {
+    margin-block: 18px;
+    font-size: clamp(2.3rem, 10vw, 3.2rem);
+  }
+
+  .article-intro {
+    font-size: 1rem;
+  }
+
+  .article-meta {
+    gap: 8px;
+    font-size: 0.7rem;
+  }
+
+  /* Images */
+
+  .article-feature {
+    margin-bottom: 38px;
+  }
+
+  .article-feature img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Body typography */
+
+  .article-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .article-content p.lead {
+    font-size: 1.1rem;
+  }
+
+  .article-content h2 {
+    margin-top: 42px;
+    font-size: 1.75rem;
+  }
+
+  .article-content blockquote {
+    margin-block: 35px;
+    padding: 20px;
+  }
+
+  .article-content blockquote p {
+    font-size: 1.15rem;
+  }
+
+  .inline-image {
+    margin-block: 35px;
+  }
+
+  /* Article footer */
+
+  .article-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 45px;
+  }
+
+  /* Related content */
+
+  .related-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Footer */
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-inner nav {
+    justify-content: center;
+  }
+}

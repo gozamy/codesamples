@@ -1,0 +1,460 @@
+/* ------------------------------
+   Reset and base styles
+------------------------------ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --background: #f2f0eb;
+  --surface: #ffffff;
+  --dark: #20211f;
+  --muted: #777872;
+  --accent: #d4f36a;
+  --radius: 18px;
+  --gap: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--dark);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  padding: 0 5%;
+}
+
+/* ------------------------------
+   Header
+------------------------------ */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+  margin-bottom: 24px;
+}
+
+.logo {
+  color: var(--dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #83a92b;
+}
+
+.main-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  color: var(--dark);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.text-link:hover,
+.contact-link:hover {
+  opacity: 0.65;
+}
+
+/* ------------------------------
+   Bento grid
+------------------------------ */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(190px, auto);
+  gap: var(--gap);
+}
+
+/* ------------------------------
+   Shared card styles
+------------------------------ */
+
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 28px;
+  background: var(--surface);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card h2 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.text-link,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+/* ------------------------------
+   Introduction card
+------------------------------ */
+
+.intro-card {
+  grid-column: span 2;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--accent);
+  padding: clamp(28px, 4vw, 55px);
+}
+
+.intro-card h1 {
+  max-width: 550px;
+  margin-bottom: 18px;
+  font-size: clamp(2.3rem, 4.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.intro-card p {
+  max-width: 420px;
+  margin-bottom: 28px;
+  color: #454b36;
+  font-size: 0.95rem;
+}
+
+/* ------------------------------
+   Project image card
+------------------------------ */
+
+.project-card {
+  grid-column: span 1;
+  grid-row: span 1;
+  min-height: 260px;
+  padding: 0;
+  color: #ffffff;
+  background: var(--dark);
+}
+
+.project-card img,
+.featured-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card::after,
+.featured-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 65%);
+  content: "";
+}
+
+.card-overlay {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+}
+
+.card-overlay .eyebrow {
+  color: #dddddd;
+}
+
+.card-overlay h2 {
+  font-size: 1.5rem;
+}
+
+/* ------------------------------
+   Statistic card
+------------------------------ */
+
+.stat-card {
+  grid-column: span 1;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.stat-card .eyebrow {
+  color: #b7b8b2;
+}
+
+.stat-card strong {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.stat-card strong span {
+  color: var(--accent);
+}
+
+.stat-card p {
+  max-width: 190px;
+  color: #c7c8c2;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------
+   Services card
+------------------------------ */
+
+.services-card {
+  grid-column: span 1;
+  grid-row: span 1;
+  background: #e5e2da;
+}
+
+.services-card h2 {
+  margin-bottom: 20px;
+}
+
+.services-card ul {
+  list-style: none;
+}
+
+.services-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ccc9c0;
+  font-size: 0.88rem;
+}
+
+/* ------------------------------
+   Featured project
+------------------------------ */
+
+.featured-card {
+  grid-column: span 3;
+  grid-row: span 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 300px;
+  padding: 32px;
+  color: #ffffff;
+  background: var(--dark);
+}
+
+.featured-content {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+}
+
+.featured-content .eyebrow {
+  color: #e0e0e0;
+}
+
+.featured-content h2 {
+  margin-bottom: 22px;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+/* ------------------------------
+   Testimonial card
+------------------------------ */
+
+.testimonial-card {
+  grid-column: span 2;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #e3e9dc;
+}
+
+.testimonial-card blockquote {
+  max-width: 520px;
+  margin: 10px 0 25px;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+
+.client-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.client-name span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ------------------------------
+   Contact card
+------------------------------ */
+
+.contact-card {
+  grid-column: span 2;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.contact-card .eyebrow {
+  color: #b7b8b2;
+}
+
+.contact-card h2 {
+  max-width: 380px;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.contact-link {
+  color: var(--accent);
+}
+
+/* ------------------------------
+   Footer
+------------------------------ */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ------------------------------
+   Tablet
+------------------------------ */
+
+@media (max-width: 900px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro-card {
+    grid-column: span 2;
+  }
+
+  .project-card,
+  .stat-card,
+  .services-card {
+    grid-column: span 1;
+  }
+
+  .featured-card {
+    grid-column: span 2;
+  }
+
+  .testimonial-card,
+  .contact-card {
+    grid-column: span 1;
+  }
+}
+
+/* ------------------------------
+   Mobile
+------------------------------ */
+
+@media (max-width: 600px) {
+  body {
+    padding: 0 18px;
+  }
+
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .card,
+  .intro-card,
+  .project-card,
+  .stat-card,
+  .services-card,
+  .featured-card,
+  .testimonial-card,
+  .contact-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .intro-card {
+    min-height: 340px;
+  }
+
+  .project-card {
+    min-height: 280px;
+  }
+
+  .stat-card {
+    min-height: 220px;
+  }
+
+  .services-card {
+    min-height: 280px;
+  }
+
+  .featured-card {
+    min-height: 320px;
+  }
+
+  .testimonial-card,
+  .contact-card {
+    min-height: 240px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+  }
+}

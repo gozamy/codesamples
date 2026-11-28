@@ -1,0 +1,454 @@
+/* =========================================
+   01. GLOBAL STYLES
+========================================= */
+
+:root {
+  --color-primary: #263d35;
+  --color-accent: #c49b69;
+  --color-text: #343b37;
+  --color-muted: #777e78;
+  --color-background: #ffffff;
+  --color-surface: #f5f5f1;
+  --color-border: #e5e5df;
+
+  --container-width: 1400px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   02. HEADER
+========================================= */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.logo {
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-navigation a {
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.main-navigation a:hover {
+  color: var(--color-accent);
+}
+
+.header-cta {
+  display: inline-flex;
+  padding: 11px 22px;
+  color: #ffffff;
+  background: var(--color-primary);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.header-cta:hover {
+  background: #405c4e;
+}
+
+/* =========================================
+   03. PAGE INTRODUCTION
+========================================= */
+
+.page-intro {
+  padding-block: 90px 65px;
+  text-align: center;
+}
+
+.page-intro h1 {
+  max-width: 850px;
+  margin: 0 auto 20px;
+  color: var(--color-primary);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.page-intro p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+/* =========================================
+   04. GALLERY SECTION
+========================================= */
+
+.gallery-section {
+  padding-block: 20px 100px;
+}
+
+/* Category filters */
+
+.gallery-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.gallery-filters a {
+  padding: 9px 18px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  font-size: 0.8rem;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-filters a:hover,
+.gallery-filters a.active {
+  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* =========================================
+   05. MASONRY GRID
+========================================= */
+
+.masonry-grid {
+  column-count: 3;
+  column-gap: 28px;
+}
+
+/* Gallery cards */
+
+.gallery-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 32px;
+  break-inside: avoid;
+}
+
+/* Gallery images */
+
+.gallery-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: 5px;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Image overlay */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 24px;
+  color: #ffffff;
+  background: linear-gradient(to top, rgb(0 0 0 / 55%), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-image:hover .image-overlay {
+  opacity: 1;
+}
+
+.image-overlay span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Gallery information */
+
+.gallery-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.gallery-info h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gallery-info > span {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+/* =========================================
+   06. LOAD MORE
+========================================= */
+
+.gallery-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.load-more {
+  display: inline-flex;
+  padding: 13px 28px;
+  color: #ffffff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.load-more:hover {
+  color: var(--color-primary);
+  background: transparent;
+}
+
+/* =========================================
+   07. FOOTER
+========================================= */
+
+.site-footer {
+  padding-block: 30px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-inner nav a {
+  font-size: 0.85rem;
+}
+
+.footer-inner nav a:hover {
+  color: var(--color-accent);
+}
+
+/* =========================================
+   08. TABLET
+========================================= */
+
+@media (max-width: 950px) {
+  .main-navigation {
+    gap: 18px;
+  }
+
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 24px;
+  }
+
+  .gallery-card {
+    margin-bottom: 26px;
+  }
+}
+
+/* =========================================
+   09. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, var(--container-width));
+  }
+
+  /* Header */
+
+  .header-inner {
+    min-height: auto;
+    padding-block: 18px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .main-navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .main-navigation a {
+    font-size: 0.8rem;
+  }
+
+  .header-cta {
+    padding: 9px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Introduction */
+
+  .page-intro {
+    padding-block: 65px 45px;
+  }
+
+  .page-intro h1 {
+    font-size: 2.5rem;
+  }
+
+  /* Filters */
+
+  .gallery-filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .gallery-filters a {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  /* Single-column masonry */
+
+  .masonry-grid {
+    column-count: 1;
+  }
+
+  .gallery-card {
+    margin-bottom: 30px;
+  }
+
+  /* Always show image overlay on touch layouts */
+
+  .image-overlay {
+    padding: 16px;
+    opacity: 1;
+  }
+
+  /* Footer */
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-inner nav {
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   10. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
